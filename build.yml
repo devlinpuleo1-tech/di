@@ -1,0 +1,61 @@
+name: Build Quest app
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: quest-build
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      OWNER: ${{ github.repository_owner }}
+      BUILD: ${{ github.run_number }}
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check the repository name
+        run: |
+          want="${OWNER,,}.github.io"; have="${GITHUB_REPOSITORY#*/}"
+          if [ "${have,,}" != "$want" ]; then echo "::error::Rename this repository to $want, because Quest only trusts the app if its link file sits at the top of the website."; exit 1; fi
+          echo "HOST=$want" >> "$GITHUB_ENV"
+      - name: Read the signing key and fill in the details
+        run: |
+          mkdir -p app; echo "$KEYSTORE_BASE64" | base64 -di > app/android.keystore
+          export SHA256="$(keytool -list -v -keystore app/android.keystore -alias storm -storepass "$BUBBLEWRAP_KEYSTORE_PASSWORD" | sed -n 's/.*SHA256: //p' | head -1)"
+          node build.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Wait for the website
+        run: |
+          for i in $(seq 40); do curl -fsS "https://$HOST/.well-known/assetlinks.json" -o live.json && cmp -s live.json out/.well-known/assetlinks.json && curl -fsS "https://$HOST/icon-512.png" -o /dev/null && exit 0; sleep 10; done
+          echo "::error::The website did not come online. In Settings, Pages, set Source to GitHub Actions, then run this again."; exit 1
+      - name: Build the APK
+        run: |
+          npm install --global @meta-quest/bubblewrap-cli@1.24.1
+          sdk="$ANDROID_HOME"; [ -e "$sdk/tools" ] || sudo ln -s "$sdk/cmdline-tools/latest" "$sdk/tools"
+          mkdir -p ~/.bubblewrap; echo "{\"jdkPath\":\"$JAVA_HOME_17_X64\",\"androidSdkPath\":\"$sdk\"}" > ~/.bubblewrap/config.json
+          yes | "$sdk/tools/bin/sdkmanager" --licenses > /dev/null || true
+          cd app
+          bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
+          sed -i 's/jcenter()/mavenCentral()/' build.gradle
+          sed -i 's/targetSdkVersion 3[0-9]*/\/\/noinspection ExpiredTargetSdkVersion\n        targetSdkVersion 34/; s/compileSdkVersion 3[0-9]*/compileSdkVersion 36/' app/build.gradle
+          bubblewrap build --skipPwaValidation
+          mv app-release-signed.apk StormZombiesVR.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StormZombiesVR-apk
+          path: app/StormZombiesVR.apk

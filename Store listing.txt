@@ -1,0 +1,27 @@
+APP NAME
+Storm Zombies VR
+
+SHORT DESCRIPTION
+Hold a storm-battered cannery against endless rounds of the drowned night shift.
+
+LONG DESCRIPTION
+The storm took the old cannery and everyone on the night shift. Now they are walking back in.
+
+Storm Zombies VR is a round-based survival shooter for one player. Board up the windows, earn scrip for every hit, and spend it on guns, doors and upgrades before the next round starts.
+
+- Six guns to aim by hand, from the Gutter Pistol to the lightning-throwing Keeper's Lamp
+- Point your gun at the floor to reload, steady long guns with your other hand, swing your knife and throw tin bombs
+- Five rooms to open, from the cold store to the rain-swept loading dock
+- The Foreman, a hook-carrying boss, every fifth round
+- A foghorn that stuns every zombie in the building
+- Ten gun camos, unlocked with kills
+- Comfort options: snap or smooth turning, darkened edges, seated play, left-handed play
+
+No adverts, no purchases, no account needed.
+
+SUGGESTED SETTINGS
+Category: Games          Genre: Shooter, Action, Horror
+Players: Single player   Play modes: Sitting, standing, roomscale
+Controllers: Touch controllers required. No hand tracking.
+Comfort: Moderate or Intense, because you move with the stick
+Internet: needed the first time it opens

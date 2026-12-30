@@ -1,0 +1,70 @@
+STORM ZOMBIES VR: FROM THIS FOLDER TO THE QUEST STORE
+
+What is in here
+  1 Upload to GitHub     the game, plus the robot that builds the Quest app
+  2 KEEP PRIVATE         your signing key. Never upload or share this folder
+  3 Store art            covers, icon, logo and five screenshots in Meta's sizes
+  Store listing.txt      text to paste into the store page
+
+IMPORTANT: back up "2 KEEP PRIVATE" somewhere safe. Every update must be signed
+with the same key. If you lose it, you can't update the app.
+
+
+PART A. PUT THE GAME ONLINE AND BUILD THE APK
+
+1. Make a free account at github.com.
+2. Create a new PUBLIC repository named exactly  yourusername.github.io
+   (your own GitHub username). The name matters: Quest checks a link file at
+   the top of that website, and the app won't open without it.
+3. Open config.json from folder 1 in Notepad. Put in your name or studio name
+   and a contact email. Both appear on your public privacy page.
+4. In the repository choose "Add file", "Upload files". Drag in everything
+   INSIDE folder 1, including the .github folder, then press Commit.
+   On a Mac press Cmd+Shift+. first so that .github is visible.
+5. Settings, Pages: set Source to "GitHub Actions".
+6. Settings, Secrets and variables, Actions, "New repository secret". Make two:
+     KEYSTORE_BASE64     paste all the text of KEYSTORE_BASE64.txt
+     KEYSTORE_PASSWORD   paste all the text of KEYSTORE_PASSWORD.txt
+7. Actions tab, "Build Quest app", "Run workflow".
+8. When it has a green tick, open that run and download StormZombiesVR-apk.
+   Unzip it to get StormZombiesVR.apk.
+   If it has a red cross, open the red step. The error says what to fix.
+
+
+PART B. TEST IT ON YOUR QUEST
+
+Quick test: open https://yourusername.github.io in the Quest browser and press
+Enter VR.
+
+Real app test: turn on Developer Mode, connect the headset to your computer,
+and install the APK with Meta Quest Developer Hub. It shows under Unknown Sources.
+
+Check these, because Meta checks them too:
+  - The first picture appears within 4 seconds of opening the app
+  - It stays smooth at 72 frames a second with a full room of zombies
+    (turn on the performance overlay in Meta Quest Developer Hub)
+  - It pauses when you press the Meta button or take the headset off
+  - Guns, reloading, throwing and menus feel right in both hands
+
+
+PART C. SEND IT TO META
+
+1. Join as a developer at developers.meta.com and create an organization.
+2. Verify the organization. Use Admin Verification if you have no company.
+   You must be the legal adult responsible, or have one do this part.
+3. In the Developer Dashboard create an app named exactly: Storm Zombies VR
+4. Upload the APK to the ALPHA channel with Meta Quest Developer Hub.
+5. Fill in the store page with "Store listing.txt" and the art in folder 3.
+   Privacy policy: https://yourusername.github.io/privacy.html
+6. Record a trailer in the headset: 30 seconds to 2 minutes, 1080p or better,
+   real gameplay.
+7. Answer the age rating questionnaire (IARC) and the age group question.
+   Say yes to violence and blood.
+8. Submit. Meta suggests allowing at least two weeks before your launch date.
+
+
+UPDATING LATER
+
+Change the files in the repository and run the workflow again. The game itself
+comes from your website, so changes to it reach players without a new store
+upload. Upload a new APK only when the name, icon or app settings change.
